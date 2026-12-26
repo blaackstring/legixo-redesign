@@ -1,0 +1,1 @@
+export { CasePointsView } from './CasePointsView';

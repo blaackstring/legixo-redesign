@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Legixo Legal OS — Design Token System
+   Light: Daylight Chambers | Dark: Night Briefing | System: Live OS Sync
+   ========================================================================== */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces — Chambers Linen (warm architectural legal stationery) */
+  --bg-canvas: #F7F6F2;
+  --bg-sidebar: #FCFBFA;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #F1EFEA;
+  --bg-surface-hover: #EAE7E0;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-scrim: rgba(17, 17, 16, 0.38);
+
+  /* Borders — warm stone hairlines */
+  --border-subtle: #E5E2DA;
+  --border-strong: #CECAC0;
+
+  /* Typography — Deep Judicial Charcoal */
+  --text-primary: #141413;
+  --text-secondary: #4D4B45;
+  --text-muted: #6C6961;
+
+  /* Primary Accent — Heritage Judicial Navy */
+  --accent: #1B3F78;
+  --accent-hover: #153260;
+  --accent-soft: rgba(27, 63, 120, 0.08);
+  --accent-foreground: #FFFFFF;
+  --cta-bg: #1B3F78;
+  --cta-hover: #153260;
+  --cta-fg: #FFFFFF;
+
+  /* Semantic Statuses — Classic Editorial Pigments */
+  --status-emerald: #166547;
+  --status-emerald-soft: rgba(22, 101, 71, 0.09);
+  --status-amber: #9A6418;
+  --status-amber-soft: rgba(154, 100, 24, 0.1);
+  --status-rose: #A62639;
+  --status-rose-soft: rgba(166, 38, 57, 0.09);
+  --status-indigo: #3B4696;
+  --status-indigo-soft: rgba(59, 70, 150, 0.09);
+
+  /* Matter Type Corridors */
+  --corridor-writ: #3B4696;
+  --corridor-civil: #1B3F78;
+  --corridor-criminal: #A62639;
+  --corridor-commercial: #166547;
+  --corridor-insolvency: #9A6418;
+  --corridor-arbitration: #156778;
+  --corridor-consumer: #5C3D8A;
+
+  /* Elevation — refined crisp shadow */
+  --shadow-subtle: 0 1px 2px rgba(20, 20, 19, 0.04);
+  --shadow-popover: 0 12px 32px -8px rgba(20, 20, 19, 0.14), 0 0 0 1px var(--border-subtle);
+  --shadow-drawer: -12px 0 36px -8px rgba(20, 20, 19, 0.14);
+
+  /* Scrollbars */
+  --scrollbar-thumb: #D1CDC4;
+  --scrollbar-thumb-hover: #9C978C;
+
+  /* Focus ring */
+  --focus-ring: rgba(27, 63, 120, 0.42);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces — Evening Chambers (calibrated 4-6% luminance stepping, no pure #000 halation) */
+  --bg-canvas: #111113;
+  --bg-sidebar: #141417;
+  --bg-surface: #1A1A1E;
+  --bg-surface-subtle: #232329;
+  --bg-surface-hover: #2B2B32;
+  --bg-surface-elevated: #212127;
+  --bg-scrim: rgba(8, 8, 10, 0.72);
+
+  /* Hairline Borders — warm translucent architectural lines */
+  --border-subtle: rgba(239, 236, 229, 0.085);
+  --border-strong: rgba(239, 236, 229, 0.155);
+
+  /* Typography — soft 88-92% luminance ivory to prevent corneal halation */
+  --text-primary: #ECEAE3;
+  --text-secondary: #ABA79E;
+  --text-muted: #848078;
+
+  /* Primary Accent (desaturated Heritage Steel Slate) & Warm Ivory CTA */
+  --accent: #6E88B8;
+  --accent-hover: #819ACA;
+  --accent-soft: rgba(110, 136, 184, 0.13);
+  --accent-foreground: #FFFFFF;
+  --cta-bg: #ECEAE3;
+  --cta-hover: #F7F5F0;
+  --cta-fg: #141416;
+
+  /* Semantic Statuses — Desaturated 20-30% to prevent optical vibration */
+  --status-emerald: #52A885;
+  --status-emerald-soft: rgba(82, 168, 133, 0.11);
+  --status-amber: #CAA059;
+  --status-amber-soft: rgba(202, 160, 89, 0.12);
+  --status-rose: #CF717E;
+  --status-rose-soft: rgba(207, 113, 126, 0.11);
+  --status-indigo: #8F9AD1;
+  --status-indigo-soft: rgba(143, 154, 209, 0.11);
+
+  /* Matter Type Corridors — Muted Editorial Pigments */
+  --corridor-writ: #8F9AD1;
+  --corridor-civil: #7A92BF;
+  --corridor-criminal: #CF717E;
+  --corridor-commercial: #52A885;
+  --corridor-insolvency: #CAA059;
+  --corridor-arbitration: #61A5B3;
+  --corridor-consumer: #A28EC9;
+
+  /* Elevation — directional overhead light rim + soft grounding shadow */
+  --shadow-subtle: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-popover: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 22px 52px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px var(--border-strong);
+  --shadow-drawer: -18px 0 48px -8px rgba(0, 0, 0, 0.72);
+
+  /* Scrollbars */
+  --scrollbar-thumb: rgba(239, 236, 229, 0.15);
+  --scrollbar-thumb-hover: rgba(239, 236, 229, 0.26);
+
+  /* Focus ring — restrained warm ivory strictly on keyboard focus-visible */
+  --focus-ring: rgba(236, 234, 227, 0.32);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--border-subtle);
+  }
+
+  html {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    caret-color: var(--accent);
+    overflow-x: hidden;
+  }
+
+  /* Optical compensation for dark mode (reduces stroke swelling / halation) */
+  [data-theme='dark'] body {
+    letter-spacing: 0.008em;
+  }
+
+  [data-theme='dark'] .font-serif {
+    font-weight: 400;
+    letter-spacing: -0.012em;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--accent);
+  }
+
+  select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none;
+  }
+
+  select::-ms-expand {
+    display: none;
+  }
+
+  /* Subtle themed scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .code-id {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
+  }
+
+  .bg-scrim {
+    background-color: var(--bg-scrim);
+  }
+
+  .surface-panel {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Smooth restrained live status pulse (auto-disabled under reduced motion) */
+@keyframes legixo-live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.35);
+  }
+}
+
+.animate-live-pulse {
+  animation: legixo-live-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-live-pulse {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

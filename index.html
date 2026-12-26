@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Legixo — Legal Operating System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var KEY = 'legixo-theme';
+          var stored = localStorage.getItem(KEY);
+          var pref = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = pref === 'system' ? (prefersDark ? 'dark' : 'light') : pref;
+          var root = document.documentElement;
+          root.setAttribute('data-theme', resolved);
+          root.setAttribute('data-theme-preference', pref);
+          root.classList.toggle('dark', resolved === 'dark');
+          root.style.colorScheme = resolved;
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-canvas text-ink-primary antialiased">
+    <!--
+      THESIS: Legixo replaces cluttered dark-only legal dashboards with a disciplined Chambers Docket & Executive Legal Console uniting Indian eCourts litigation tracking and contextual AI drafting.
+      OWN-WORLD: Daylight Chambers (alabaster #F6F7F9, crisp #FFFFFF surfaces, Oxford Cobalt #1D4ED8) and Night Briefing (obsidian #0A0D12, #141923 panels, Judicial Sapphire #3B82F6), Inter UI sans + JetBrains Mono strictly for CNRs/codes, tabular numerals, corridor status colors (emerald, amber, rose, indigo).
+      STORY: Advocates arrive at 8:30 AM, check today's Cause List & Display Board alerts, inspect Matter Readiness, collaborate on Tasks/Docs/Case Points, draft with AI, and switch Light/Dark/System effortlessly.
+      FIRST VIEWPORT: Collapsible left rail + compact top bar (search/Cmd+K, Light/Dark/System switcher, Ask AI, alerts) framing Chambers Overview KPIs, Recharts analytics, Today's Cause List Spotlight, and Priority Tasks.
+      FORM: Assigned Direction 6 (seed 63db833b, Operate mode), raised by Dark-First Developer Console, Ikeda Datamatics, Midnight Transit Diagram, Saville Catalog Sleeve, and Acetate Tab Board.
+      FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+    -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
